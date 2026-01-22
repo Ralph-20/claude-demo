@@ -1,0 +1,84 @@
+{
+  "skill": "dr",
+  "query": "cache components in Next.js",
+  "timestamp": "2026-01-21T00:00:00.000Z",
+  "searchesPerformed": [
+    {
+      "type": "context7",
+      "library": "/vercel/next.js",
+      "query": "cache components use cache directive unstable_cache React Server Components caching revalidation"
+    },
+    {
+      "type": "webSearch",
+      "domain": "nextjs.org OR react.dev",
+      "query": "Next.js cache components unstable_cache React Server Components caching 2025 2026"
+    },
+    {
+      "type": "webSearch",
+      "domain": "reddit.com",
+      "query": "Next.js use cache directive caching reddit 2024 2025"
+    },
+    {
+      "type": "webSearch",
+      "domain": "stackoverflow.com",
+      "query": "Next.js unstable_cache vs React cache Server Components"
+    },
+    {
+      "type": "webSearch",
+      "domain": "general",
+      "query": "React cache function Server Components Next.js stackoverflow"
+    }
+  ],
+  "keyFindings": {
+    "cacheMechanisms": [
+      {
+        "name": "React cache()",
+        "scope": "per-request",
+        "provider": "React",
+        "status": "stable",
+        "useCase": "deduplication within single render"
+      },
+      {
+        "name": "unstable_cache",
+        "scope": "cross-request",
+        "provider": "Next.js",
+        "status": "experimental, deprecated path",
+        "useCase": "persistent caching with tags/revalidation"
+      },
+      {
+        "name": "use cache",
+        "scope": "cross-request",
+        "provider": "Next.js",
+        "status": "stable in v16",
+        "useCase": "recommended approach, compiler-generated cache keys"
+      }
+    ],
+    "versionChanges": {
+      "next14": "unstable_cache available, implicit fetch caching",
+      "next15": "use cache introduced experimentally, cacheComponents flag required",
+      "next16": "Cache Components stable, all dynamic code executes at request time by default"
+    },
+    "gotchas": [
+      "Cannot access cookies()/headers()/searchParams inside cached scope",
+      "Suspense required for dynamic components in Next.js 15+",
+      "unstable_cache stale-while-revalidate behavior inconsistent",
+      "Returning class instances from unstable_cache fails"
+    ]
+  },
+  "sources": {
+    "official": [
+      "https://nextjs.org/docs/app/getting-started/cache-components",
+      "https://nextjs.org/docs/app/api-reference/directives/use-cache",
+      "https://nextjs.org/docs/app/api-reference/functions/unstable_cache",
+      "https://nextjs.org/docs/app/guides/caching",
+      "https://nextjs.org/blog/our-journey-with-caching",
+      "https://react.dev/reference/react/cache"
+    ],
+    "community": [
+      "https://www.bugfree.dev/post/nextjs-caching-unstable-cache-vs-react-cache",
+      "https://www.yoseph.tech/posts/nextjs/server-side-state-management-in-nextjs-a-deep-dive-into-react-cache",
+      "https://github.com/vercel/next.js/discussions/75462",
+      "https://www.infoq.com/news/2025/12/nextjs-16-release/"
+    ]
+  }
+}
